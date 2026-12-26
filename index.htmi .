@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batumi Tours & Transfers</title>
+  <style>
+    :root {
+      --green: #0f766e;
+      --green-dark: #115e59;
+      --bg: #f3f6f4;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --wa: #16a34a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    header {
+      background: var(--green);
+      color: #fff;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0; font-size: 1.15rem; }
+    .sub { font-size: 0.85rem; opacity: 0.9; margin-top: 4px; }
+    .btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn { background: rgba(255,255,255,0.18); color: #fff; }
+    .lang-btn.active { background: #fff; color: var(--green-dark); }
+    .tool-btn { background: #e2e8f0; color: var(--text); }
+    .danger-btn { background: #fee2e2; color: #991b1b; }
+    .container { max-width: 720px; margin: 14px auto; padding: 0 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .route-card {
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .route-card:hover,
+    .route-card:focus-visible {
+      transform: translateY(-1px);
+      border-color: var(--green);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.08);
+      outline: none;
+    }
+    .route-title { font-weight: 700; font-size: 1rem; }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+    .wa-hint { color: var(--wa); font-size: 0.78rem; font-weight: 600; margin-top: 6px; }
+    .price { font-weight: 800; color: var(--green-dark); text-align: right; min-width: 96px; }
+    .sticky-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      z-index: 20;
+    }
+    .wa { background: var(--wa); color: #fff; text-align: center; text-decoration: none; padding: 12px; border-radius: 12px; font-weight: 700; }
+    .call { background: #0f172a; color: #fff; text-align: center; text-decoration: none; padding: 12px; border-radius: 12px; font-weight: 700; }
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.6);
+      z-index: 50;
+      padding: 16px;
+      overflow: auto;
+    }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 560px;
+      margin: 24px auto;
+      padding: 16px;
+    }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-top: 10px; }
+    input, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 4px;
+      font-family: inherit;
+    }
+    .primary { background: var(--green); color: #fff; width: 100%; margin-top: 14px; padding: 11px; }
+    .row-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .small { padding: 6px 9px; font-size: 0.8rem; }
+    canvas { display: block; margin: 12px auto; border: 1px solid var(--border); border-radius: 12px; }
+    .qr-status { text-align: center; font-size: 0.82rem; color: var(--muted); min-height: 18px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-row">
+      <div>
+        <h1 id="title"></h1>
+        <div class="sub" id="subtitle"></div>
+      </div>
+      <div class="btns" style="margin-top:0">
+        <button class="tool-btn small" id="editorBtn" onclick="openEditor()"></button>
+        <button class="tool-btn small" id="qrBtn" onclick="openQR()"></button>
+      </div>
+    </div>
+    <div class="btns">
+      <button class="lang-btn active" data-lang="ka" onclick="setLang('ka')">ქარ</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">ENG</button>
+      <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">РУС</button>
+    </div>
+  </header>
+
+  <main class="container" id="routesList"></main>
+
+  <div class="sticky-bar">
+    <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="call" id="telLink" href="#"></a>
+  </div>
+
+  <!-- Editor Modal -->
+  <div class="modal-bg" id="editorModal">
+    <div class="modal">
+      <div class="top-row">
+        <strong id="editorTitle"></strong>
+        <button class="tool-btn small" onclick="closeModal('editorModal')">✕</button>
+      </div>
+      <label id="waLabel" for="waInput"></label>
+      <input id="waInput" />
+      <label id="telLabel" for="telInput"></label>
+      <input id="telInput" />
+      <button class="primary" id="savePhonesBtn" onclick="savePhones()"></button>
+
+      <hr style="margin:16px 0; border:0; border-top:1px solid var(--border)" />
+      <strong id="addRouteTitle"></strong>
+
+      <label id="rKaLabel" for="rKa"></label>
+      <input id="rKa" placeholder="მაგ: ბათუმი — გომისმთა" />
+
+      <label id="rEnLabel" for="rEn"></label>
+      <input id="rEn" placeholder="e.g. Batumi — Gomismta" />
+
+      <label id="rRuLabel" for="rRu"></label>
+      <input id="rRu" placeholder="напр. Батуми — Гомисмта" />
+
+      <label id="rMetaLabel" for="rMeta"></label>
+      <input id="rMeta" placeholder="75 კმ • ~8 სთ" />
+
+      <label id="rPriceLabel" for="rPrice"></label>
+      <input id="rPrice" placeholder="300 ₾ ან შეთანხმებით" />
+
+      <button class="primary" id="addRouteBtn" onclick="addRoute()"></button>
+
+      <div id="manageRoutes" style="margin-top:14px"></div>
+
+      <hr style="margin:16px 0; border:0; border-top:1px solid var(--border)" />
+      <div class="row-actions">
+        <button class="tool-btn small" style="flex:1" id="exportBtn" onclick="exportJson()"></button>
+        <button class="tool-btn small" style="flex:1" id="resetBtn" onclick="resetDefaults()"></button>
+      </div>
+      <label id="importLabel" for="importJsonArea" style="margin-top:10px"></label>
+      <textarea id="importJsonArea" rows="3" placeholder='{"routes":[...]}'></textarea>
+      <button class="tool-btn small" style="width:100%; margin-top:6px" id="importBtn" onclick="importJson()"></button>
+    </div>
+  </div>
+
+  <!-- QR Modal -->
+  <div class="modal-bg" id="qrModal">
+    <div class="modal">
+      <div class="top-row">
+        <strong id="qrTitle"></strong>
+        <button class="tool-btn small" onclick="closeModal('qrModal')">✕</button>
+      </div>
+      <label id="qrUrlLabel" for="qrUrlInput"></label>
+      <input id="qrUrlInput" placeholder="https://your-site.netlify.app" />
+      <button class="primary" id="drawQrBtn" onclick="drawQR()"></button>
+      <canvas id="qrCanvas" width="220" height="220"></canvas>
+      <div class="qr-status" id="qrStatus"></div>
+      <div class="row-actions">
+        <button class="tool-btn" style="flex:1" id="copyUrlBtn" onclick="copyUrl()"></button>
+        <button class="tool-btn" style="flex:1" id="downloadQrBtn" onclick="downloadQR()"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <script>
+    const STORAGE_KEY = 'batumi_tours_v2';
+
+    const I18N = {
+      ka: {
+        title: 'ტურები და ტრანსფერები ბათუმიდან',
+        subtitle: '8+1 მინივენი • BYD King Plus',
+        editorBtn: 'რედაქტორი',
+        qrBtn: 'QR კოდი',
+        callBtn: 'დარეკვა',
+        waHint: 'დააჭირეთ WhatsApp-ში დასაჯავშნად →',
+        waGeneral: 'გამარჯობა, ტურის ფასი მაინტერესებს ბათუმიდან.',
+        waRoute: (name, price) => `გამარჯობა, მაინტერესებს ტური: ${name} (${price}).`,
+        editorTitle: 'ტურების და ნომრების რედაქტორი',
+        waLabel: 'WhatsApp ნომერი (მაგ. 995555000000)',
+        telLabel: 'დარეკვის ნომერი (მაგ. +995555000000)',
+        savePhonesBtn: 'ნომრების შენახვა',
+        addRouteTitle: 'ახალი ტურის დამატება',
+        rKaLabel: 'სახელი (ქართ.)',
+        rEnLabel: 'სახელი (ინგლ. / ENG)',
+        rRuLabel: 'სახელი (რუს. / РУС)',
+        rMetaLabel: 'მანძილი და დრო',
+        rPriceLabel: 'ფასი',
+        addRouteBtn: 'ტურის დამატება',
+        deleteBtn: 'წაშლა',
+        exportBtn: 'JSON კოპირება',
+        resetBtn: 'საწყისზე დაბრუნება',
+        importLabel: 'JSON იმპორტი (ბექაფის აღდგენა)',
+        importBtn: 'იმპორტი',
+        qrTitle: 'QR კოდი საიტისთვის',
+        qrUrlLabel: 'საჯარო ბმული (https://...)',
+        drawQrBtn: 'QR-ის განახლება',
+        copyUrlBtn: 'ბმულის კოპირება',
+        downloadQrBtn: 'PNG გადმოწერა',
+        qrMissing1: 'ჩასვით https:// ბმული',
+        qrMissing2: 'ჰოსტინგზე ატვირთვის შემდეგ',
+        qrOffline1: 'QR ბიბლიოთეკა ვერ ჩაიტვირთა',
+        qrOffline2: 'სცადეთ ინტერნეტთან კავშირზე',
+        qrReady: 'სკანირებადი QR მზადაა',
+        qrFallbackStatus: 'ოფლაინ რეჟიმი: სკანირებადი QR-ისთვის საჭიროა ინტერნეტი ან ლოკალური qrcode.min.js',
+        invalidJson: 'არასწორი JSON ფორმატი',
+        confirmReset: 'დავაბრუნოთ საწყისი ტურები და ნომრები?'
+      },
+      en: {
+        title: 'Tours & Transfers from Batumi',
+        subtitle: '8+1 Minivan • BYD King Plus',
+        editorBtn: 'Editor',
+        qrBtn: 'QR Code',
+        callBtn: 'Call',
+        waHint: 'Tap to book on WhatsApp →',
+        waGeneral: 'Hi, I would like to ask about tour prices from Batumi.',
+        waRoute: (name, price) => `Hi, I'm interested in this tour: ${name} (${price}).`,
+        editorTitle: 'Routes & Numbers Editor',
+        waLabel: 'WhatsApp number (e.g. 995555000000)',
+        telLabel: 'Phone number (e.g. +995555000000)',
+        savePhonesBtn: 'Save numbers',
+        addRouteTitle: 'Add new tour',
+        rKaLabel: 'Name (Georgian)',
+        rEnLabel: 'Name (English)',
+        rRuLabel: 'Name (Russian)',
+        rMetaLabel: 'Distance & duration',
+        rPriceLabel: 'Price',
+        addRouteBtn: 'Add tour',
+        deleteBtn: 'Delete',
+        exportBtn: 'Copy JSON',
+        resetBtn: 'Reset defaults',
+        importLabel: 'Import JSON backup',
+        importBtn: 'Import',
+        qrTitle: 'QR Code for your site',
+        qrUrlLabel: 'Public URL (https://...)',
+        drawQrBtn: 'Update QR',
+        copyUrlBtn: 'Copy URL',
+        downloadQrBtn: 'Download PNG',
+        qrMissing1: 'Paste an https:// URL',
+        qrMissing2: 'After publishing to hosting',
+        qrOffline1: 'QR library unavailable',
+        qrOffline2: 'Reconnect or bundle qrcode.min.js',
+        qrReady: 'Scannable QR code ready',
+        qrFallbackStatus: 'Offline fallback: internet or local qrcode.min.js is required to scan.',
+        invalidJson: 'Invalid JSON format',
+        confirmReset: 'Reset routes and phone numbers to defaults?'
+      },
+      ru: {
+        title: 'Туры и трансферы из Батуми',
+        subtitle: 'Минивэн 8+1 • BYD King Plus',
+        editorBtn: 'Редактор',
+        qrBtn: 'QR-код',
+        callBtn: 'Позвонить',
+        waHint: 'Нажмите для брони в WhatsApp →',
+        waGeneral: 'Здравствуйте, интересуют цены на туры из Батуми.',
+        waRoute: (name, price) => `Здравствуйте, интересует тур: ${name} (${price}).`,
+        editorTitle: 'Редактор маршрутов и номеров',
+        waLabel: 'Номер WhatsApp (напр. 995555000000)',
+        telLabel: 'Номер телефона (напр. +995555000000)',
+        savePhonesBtn: 'Сохранить номера',
+        addRouteTitle: 'Добавить тур',
+        rKaLabel: 'Название (грузинский)',
+        rEnLabel: 'Название (английский)',
+        rRuLabel: 'Название (русский)',
+        rMetaLabel: 'Дистанция и время',
+        rPriceLabel: 'Цена',
+        addRouteBtn: 'Добавить тур',
+        deleteBtn: 'Удалить',
+        exportBtn: 'Копировать JSON',
+        resetBtn: 'Сбросить',
+        importLabel: 'Импорт JSON-бэкапа',
+        importBtn: 'Импортировать',
+        qrTitle: 'QR-код для сайта',
+        qrUrlLabel: 'Публичная ссылка (https://...)',
+        drawQrBtn: 'Обновить QR',
+        copyUrlBtn: 'Копировать ссылку',
+        downloadQrBtn: 'Скачать PNG',
+        qrMissing1: 'Вставьте ссылку https://',
+        qrMissing2: 'После публикации на хостинге',
+        qrOffline1: 'Библиотека QR недоступна',
+        qrOffline2: 'Проверьте сеть или подключите qrcode.min.js',
+        qrReady: 'QR-код готов к сканированию',
+        qrFallbackStatus: 'Офлайн-режим: для сканирования нужен интернет или локальный qrcode.min.js.',
+        invalidJson: 'Некорректный JSON',
+        confirmReset: 'Вернуть исходные туры и номера?'
+      }
+    };
+
+    const DEFAULT_DATA = {
+      lang: 'ka',
+      wa: '995555000000',
+      tel: '+995555000000',
+      qrUrl: '',
+      routes: [
+        { id: 'okatse', title: { ka: 'ოკაცეს კანიონი', en: 'Okatse Canyon', ru: 'Каньон Окаце' }, meta: '130 კმ • ~7 სთ', price: 'შეთანხმებით' },
+        { id: 'kinchkha', title: { ka: 'კინჩხას ჩანჩქერი', en: 'Kinchkha Waterfall', ru: 'Водопад Кинчха' }, meta: '140 კმ • ~8 სთ', price: 'შეთანხმებით' },
+        { id: 'botanical', title: { ka: 'ბათუმის ბოტანიკური ბაღი', en: 'Batumi Botanical Garden', ru: 'Ботанический сад' }, meta: '15 კმ • ~3 სთ', price: '80 ₾' },
+        { id: 'sarpi', title: { ka: 'სარფის ჩანჩქერი', en: 'Sarpi Waterfall', ru: 'Водопад Сарпи' }, meta: '20 კმ • ~3 სთ', price: '90 ₾' },
+        { id: 'gonio', title: { ka: 'გონიოს ციხე', en: 'Gonio Fortress', ru: 'Крепость Гонио' }, meta: '16 კმ • ~3 სთ', price: '80 ₾' },
+        { id: 'bakuriani', title: { ka: 'ბაკურიანი', en: 'Bakuriani', ru: 'Бакуриани' }, meta: '250 კმ • 1 დღე', price: 'შეთანხმებით' }
+      ]
+    };
+
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneData(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        return {
+          ...cloneData(DEFAULT_DATA),
+          ...parsed,
+          routes: Array.isArray(parsed.routes) ? parsed.routes : cloneData(DEFAULT_DATA).routes
+        };
+      } catch {
+        return cloneData(DEFAULT_DATA);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function t() {
+      return I18N[state.lang] || I18N.ka;
+    }
+
+    function buildWaUrl(text) {
+      const cleanWa = String(state.wa || '').replace(/\D/g, '');
+      return `https://wa.me/${cleanWa}?text=${encodeURIComponent(text)}`;
+    }
+
+    function bookRouteOnWa(index) {
+      const route = state.routes[index];
+      if (!route) return;
+      const routeTitle = route.title[state.lang] || route.title.ka || route.title.en || route.title.ru || '';
+      const url = buildWaUrl(t().waRoute(routeTitle, route.price));
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function setLang(lang) {
+      state.lang = I18N[lang] ? lang : 'ka';
+      saveState();
+      render();
+    }
+
+    function applyStaticTranslations() {
+      const tr = t();
+      document.documentElement.lang = state.lang;
+
+      document.getElementById('title').textContent = tr.title;
+      document.getElementById('subtitle').textContent = tr.subtitle;
+      document.getElementById('editorBtn').textContent = tr.editorBtn;
+      document.getElementById('qrBtn').textContent = tr.qrBtn;
+      document.getElementById('telLink').textContent = tr.callBtn;
+
+      const ids = [
+        'editorTitle', 'waLabel', 'telLabel', 'savePhonesBtn',
+        'addRouteTitle', 'rKaLabel', 'rEnLabel', 'rRuLabel', 'rMetaLabel', 'rPriceLabel',
+        'addRouteBtn', 'exportBtn', 'resetBtn', 'importLabel', 'importBtn',
+        'qrTitle', 'qrUrlLabel', 'drawQrBtn', 'copyUrlBtn', 'downloadQrBtn'
+      ];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && tr[id]) el.textContent = tr[id];
+      });
+    }
+
+    function render() {
+      applyStaticTranslations();
+
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === state.lang);
+      });
+
+      const tr = t();
+      const list = document.getElementById('routesList');
+      list.innerHTML = state.routes.map((r, i) => {
+        const title = r.title[state.lang] || r.title.ka || r.title.en || r.title.ru || '';
+        return `
+          <div class="card route-card" role="button" tabindex="0" onclick="bookRouteOnWa(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();bookRouteOnWa(${i});}">
+            <div>
+              <div class="route-title">${escapeHtml(title)}</div>
+              <div class="meta">${escapeHtml(r.meta)}</div>
+              <div class="wa-hint">${escapeHtml(tr.waHint)}</div>
+            </div>
+            <div class="price">${escapeHtml(r.price)}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('waLink').href = buildWaUrl(tr.waGeneral);
+      document.getElementById('telLink').href = `tel:${state.tel}`;
+    }
+
+    function openEditor() {
+      document.getElementById('waInput').value = state.wa;
+      document.getElementById('telInput').value = state.tel;
+      renderManageRoutes();
+      document.getElementById('editorModal').style.display = 'block';
+    }
+
+    function renderManageRoutes() {
+      const tr = t();
+      document.getElementById('manageRoutes').innerHTML = state.routes.map((r, i) => {
+        const sub = [r.title.en, r.title.ru].filter(Boolean).join(' • ');
+        return `
+          <div class="card" style="padding:10px">
+            <div>
+              <strong>${escapeHtml(r.title.ka || '')}</strong>
+              ${sub ? `<div class="meta">${escapeHtml(sub)}</div>` : ''}
+              <div class="meta">${escapeHtml(r.meta)} • ${escapeHtml(r.price)}</div>
+            </div>
+            <button class="danger-btn small" onclick="deleteRoute(${i})">${escapeHtml(tr.deleteBtn)}</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function savePhones() {
+      state.wa = document.getElementById('waInput').value.trim();
+      state.tel = document.getElementById('telInput').value.trim();
+      saveState();
+      render();
+      closeModal('editorModal');
+    }
+
+    function addRoute() {
+      const ka = document.getElementById('rKa').value.trim();
+      const en = document.getElementById('rEn').value.trim();
+      const ru = document.getElementById('rRu').value.trim();
+      const meta = document.getElementById('rMeta').value.trim() || 'ტური ბათუმიდან';
+      const price = document.getElementById('rPrice').value.trim() || 'შეთანხმებით';
+      if (!ka && !en && !ru) return;
+
+      const base = ka || en || ru;
+      state.routes.unshift({
+        id: 'custom_' + Date.now(),
+        title: {
+          ka: ka || base,
+          en: en || base,
+          ru: ru || base
+        },
+        meta,
+        price
+      });
+      saveState();
+      render();
+      renderManageRoutes();
+
+      document.getElementById('rKa').value = '';
+      document.getElementById('rEn').value = '';
+      document.getElementById('rRu').value = '';
+      document.getElementById('rMeta').value = '';
+      document.getElementById('rPrice').value = '';
+    }
+
+    function deleteRoute(index) {
+      state.routes.splice(index, 1);
+      saveState();
+      render();
+      renderManageRoutes();
+    }
+
+    function exportJson() {
+      const payload = JSON.stringify({ wa: state.wa, tel: state.tel, qrUrl: state.qrUrl, routes: state.routes }, null, 2);
+      document.getElementById('importJsonArea').value = payload;
+      if (navigator.clipboard) navigator.clipboard.writeText(payload);
+    }
+
+    function importJson() {
+      const raw = document.getElementById('importJsonArea').value.trim();
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.routes)) throw new Error('missing routes');
+        state.wa = typeof parsed.wa === 'string' ? parsed.wa : state.wa;
+        state.tel = typeof parsed.tel === 'string' ? parsed.tel : state.tel;
+        state.qrUrl = typeof parsed.qrUrl === 'string' ? parsed.qrUrl : state.qrUrl;
+        state.routes = parsed.routes;
+        saveState();
+        render();
+        renderManageRoutes();
+      } catch {
+        alert(t().invalidJson);
+      }
+    }
+
+    function resetDefaults() {
+      if (!confirm(t().confirmReset)) return;
+      state = cloneData(DEFAULT_DATA);
+      saveState();
+      document.getElementById('waInput').value = state.wa;
+      document.getElementById('telInput').value = state.tel;
+      render();
+      renderManageRoutes();
+    }
+
+    function openQR() {
+      const initial = state.qrUrl || (location.href.startsWith('http') ? location.href : '');
+      document.getElementById('qrUrlInput').value = initial;
+      document.getElementById('qrModal').style.display = 'block';
+      drawQR();
+    }
+
+    function drawFallbackQR(ctx, canvas, line1, line2) {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(line1, canvas.width / 2, 102);
+      ctx.fillStyle = '#475569';
+      ctx.font = '12px sans-serif';
+      ctx.fillText(line2, canvas.width / 2, 126);
+      ctx.textAlign = 'left';
+    }
+
+    function drawQR() {
+      const tr = t();
+      const url = document.getElementById('qrUrlInput').value.trim();
+      state.qrUrl = url;
+      saveState();
+
+      const canvas = document.getElementById('qrCanvas');
+      const ctx = canvas.getContext('2d');
+      const statusEl = document.getElementById('qrStatus');
+
+      if (!url.startsWith('http')) {
+        drawFallbackQR(ctx, canvas, tr.qrMissing1, tr.qrMissing2);
+        statusEl.textContent = '';
+        return;
+      }
+
+      if (typeof QRCode === 'undefined' || typeof QRCode.toCanvas !== 'function') {
+        drawFallbackQR(ctx, canvas, tr.qrOffline1, tr.qrOffline2);
+        statusEl.textContent = tr.qrFallbackStatus;
+        return;
+      }
+
+      QRCode.toCanvas(canvas, url, {
+        width: 220,
+        margin: 2,
+        color: { dark: '#0f172a', light: '#ffffff' }
+      }, (err) => {
+        if (err) {
+          drawFallbackQR(ctx, canvas, tr.qrOffline1, tr.qrOffline2);
+          statusEl.textContent = tr.qrFallbackStatus;
+          return;
+        }
+        statusEl.textContent = tr.qrReady;
+      });
+    }
+
+    function copyUrl() {
+      const url = document.getElementById('qrUrlInput').value.trim();
+      if (url && navigator.clipboard) navigator.clipboard.writeText(url);
+    }
+
+    function downloadQR() {
+      const a = document.createElement('a');
+      a.download = 'batumi-tours-qr.png';
+      a.href = document.getElementById('qrCanvas').toDataURL('image/png');
+      a.click();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    render();
+  </script>
+</body>
+</html>
