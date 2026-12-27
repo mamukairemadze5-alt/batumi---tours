@@ -289,8 +289,8 @@
   <script>
     const WHATSAPP_PHONE = "995500056514";
     const DISPLAY_PHONE = "+995 500 05 65 14";
-    const ADMIN_PIN = "2026"; // აქ შეგიძლიათ შეცვალოთ თქვენი პინ კოდი
-    const STORAGE_KEY = "batumi_tours_data_v2";
+    const ADMIN_PIN = "2026";
+    const STORAGE_KEY = "batumi_tours_data_v3";
 
     const UI = {
       ka: {
@@ -349,133 +349,133 @@
     const DEFAULT_ITEMS = [
       {
         id: "t1", type: "tour", price: "",
-        img: "https://picsum.photos/seed/sarpi-gonio-adjara/800/500",
+        img: "https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=800&q=80",
         ka: { name: "1. სარფი, გონიო, მირვეთი, მახუნცეთი", desc: "სარფის სანაპირო და ჩანჩქერი, გონიოს რომაული ციხე, მირვეთის ხიდი და მახუნცეთის ჩანჩქერი." },
         en: { name: "1. Sarpi, Gonio, Mirveti, Makhuntseti", desc: "Sarpi beach and waterfall, Gonio Roman fortress, Mirveti stone bridge, and Makhuntseti waterfall." },
         ru: { name: "1. Сарпи, Гонио, Мирвети, Махунцети", desc: "Пляж и водопад Сарпи, римская крепость Гонио, мост Мирвети и водопад Махунцети." }
       },
       {
         id: "t2", type: "tour", price: "",
-        img: "https://picsum.photos/seed/botanical-mtirala/800/500",
+        img: "https://images.unsplash.com/photo-1590674899484-bc56485556a5?auto=format&fit=crop&w=800&q=80",
         ka: { name: "2. ბოტანიკური ბაღი, მტირალას პარკი", desc: "ბათუმის ბოტანიკური ბაღის ზღვისპირა ბილიკები და მტირალას ეროვნული პარკის ტყე და ჩანჩქერი." },
         en: { name: "2. Botanical Garden & Mtirala Park", desc: "Seaside paths of Batumi Botanical Garden and the lush forest and waterfall of Mtirala National Park." },
         ru: { name: "2. Ботанический сад и парк Мтирала", desc: "Приморские тропы Батумского ботанического сада и водопад с лесом национального парка Мтирала." }
       },
       {
         id: "t3", type: "tour", price: "",
-        img: "https://picsum.photos/seed/shekvetili-parks/800/500",
+        img: "https://images.unsplash.com/photo-1517411032315-54ef2cb783bb?auto=format&fit=crop&w=800&q=80",
         ka: { name: "3. დენდროლოგიური, მუსიკალური და მინიატურული პარკი", desc: "შეკვეთილის დენდროლოგიური პარკი, მუსიკოსების პარკი და საქართველოს მინიატურების პარკი." },
         en: { name: "3. Dendrological, Music & Miniature Parks", desc: "Shekvetili Dendrological Park, Musicians Park, and Georgia in Miniatures Park." },
         ru: { name: "3. Дендрологический, музыкальный и парк миниатюр", desc: "Дендрологический парк в Шекветили, парк музыкантов и парк миниатюр Грузии." }
       },
       {
         id: "t4", type: "tour", price: "",
-        img: "https://picsum.photos/seed/martvili-canyon/800/500",
+        img: "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=800&q=80",
         ka: { name: "4. მარტვილის კანიონი", desc: "ფირუზისფერი კანიონი, ჩანჩქერები და სურვილისამებრ ნავით გასეირნება." },
         en: { name: "4. Martvili Canyon", desc: "Turquoise canyon views, waterfalls, and an optional boat ride along the gorge." },
         ru: { name: "4. Каньон Мартвили", desc: "Бирюзовый каньон, водопады и прогулка на лодке по желанию." }
       },
       {
         id: "t5", type: "tour", price: "",
-        img: "https://picsum.photos/seed/borjomi-bakuriani/800/500",
+        img: "https://images.unsplash.com/photo-1589578228447-e124e48aa6c8?auto=format&fit=crop&w=800&q=80",
         ka: { name: "5. ბორჯომი და ბაკურიანი", desc: "ბორჯომის ცენტრალური პარკი, მინერალური წყლები და ბაკურიანის მთის კურორტი." },
         en: { name: "5. Borjomi & Bakuriani", desc: "Borjomi Central Park, natural mineral springs, and the mountain resort of Bakuriani." },
         ru: { name: "5. Боржоми и Бакуриани", desc: "Центральный парк Боржоми, минеральные источники и горный курорт Бакуриани." }
       },
       {
         id: "t6", type: "tour", price: "",
-        img: "https://picsum.photos/seed/rabati-castle/800/500",
+        img: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80",
         ka: { name: "6. რაბათის ციხე", desc: "ახალციხის განახლებული ისტორიული ციხესიმაგრე, კოშკები, მუზეუმი და პანორამული ხედები." },
         en: { name: "6. Rabati Castle", desc: "Historic fortress complex in Akhaltsikhe with towers, courtyards, and panoramic views." },
         ru: { name: "6. Крепость Рабат", desc: "Исторический комплекс в Ахалцихе с башнями, дворами и панорамными видами." }
       },
       {
         id: "t7", type: "tour", price: "",
-        img: "https://picsum.photos/seed/green-lake-adjara/800/500",
+        img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
         ka: { name: "7. მწვანე ტბა", desc: "მაღალმთიანი აჭარის გამჭვირვალე მთის ტბა, ალპური ბუნება და პანორამები." },
         en: { name: "7. Green Lake", desc: "Crystal-clear alpine lake in highland Adjara surrounded by mountain scenery." },
         ru: { name: "7. Зеленое озеро", desc: "Прозрачное высокогорное озеро в Аджарии среди альпийских пейзажей." }
       },
       {
         id: "t8", type: "tour", price: "",
-        img: "https://picsum.photos/seed/goderdzi-pass/800/500",
+        img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80",
         ka: { name: "8. გოდერძი", desc: "გოდერძის უღელტეხილი, საბაგირო და სამთო-სათხილამურო/ალპური კურორტის ხედები." },
         en: { name: "8. Goderdzi", desc: "Goderdzi Pass, cable car viewpoints, and alpine resort landscapes year-round." },
         ru: { name: "8. Годердзи", desc: "Перевал Годердзи, канатная дорога и панорамы горного курорта." }
       },
       {
         id: "t9", type: "tour", price: "",
-        img: "https://picsum.photos/seed/sairme-resort/800/500",
+        img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80",
         ka: { name: "9. საირმე", desc: "სამკურნალო მინერალური წყლები, მთის ჰაერი და წიწვოვანი ტყით გარშემორტყმული კურორტი." },
         en: { name: "9. Sairme", desc: "Thermal and mineral springs resort nestled in lush forested mountains." },
         ru: { name: "9. Саирме", desc: "Курорт с минеральными и термальными источниками в окружении горных лесов." }
       },
       {
         id: "t10", type: "tour", price: "",
-        img: "https://picsum.photos/seed/kutaisi-city/800/500",
+        img: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80",
         ka: { name: "10. ქუთაისი", desc: "ბაგრატის ტაძარი, ქალაქის ისტორიული ცენტრი, თეთრი ხიდი და გელათი/მოწამეთა." },
         en: { name: "10. Kutaisi", desc: "Bagrati Cathedral, historic center, White Bridge, and nearby monasteries." },
         ru: { name: "10. Кутаиси", desc: "Храм Баграти, исторический центр, Белый мост и монастыри неподалеку." }
       },
       {
         id: "t11", type: "tour", price: "",
-        img: "https://picsum.photos/seed/vani-springs/800/500",
+        img: "https://images.unsplash.com/photo-1576063060501-0266fb8b63f5?auto=format&fit=crop&w=800&q=80",
         ka: { name: "11. ვანის ცხელი წყლები", desc: "ბუნებრივი თერმული გოგირდოვანი წყლები და დასვენება სუფთა ჰაერზე." },
         en: { name: "11. Vani Hot Springs", desc: "Natural thermal sulfur hot springs for a relaxing wellness getaway." },
         ru: { name: "11. Горячие источники Вани", desc: "Природные термальные серные источники и спокойный отдых на природе." }
       },
       {
         id: "t12", type: "tour", price: "",
-        img: "https://picsum.photos/seed/anaklia-sea/800/500",
+        img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
         ka: { name: "12. ანაკლია", desc: "ანაკლიის ზღვისპირა ბულვარი, ცნობილი საფეხმავლო ხიდი და შავი ზღვის სანაპირო." },
         en: { name: "12. Anaklia", desc: "Black Sea boulevard, the iconic wooden pedestrian bridge, and wide coastal views." },
         ru: { name: "12. Анаклия", desc: "Приморский бульвар, знаменитый пешеходный мост и побережье Черного моря." }
       },
       {
         id: "t13", type: "tour", price: "",
-        img: "https://picsum.photos/seed/svaneti-towers/800/500",
+        img: "https://images.unsplash.com/photo-1527838832700-5059252407fa?auto=format&fit=crop&w=800&q=80",
         ka: { name: "13. სვანეთი", desc: "მესტია, სვანური კოშკები, კავკასიონის მყინვარები და უშგულის პანორამული გზა." },
         en: { name: "13. Svaneti", desc: "Mestia, medieval Svan towers, Caucasus peaks, and dramatic mountain routes." },
         ru: { name: "13. Сванетия", desc: "Местиа, средневековые сванские башни, вершины Кавказа и горные пейзажи." }
       },
       {
         id: "t14", type: "tour", price: "",
-        img: "https://picsum.photos/seed/enguri-dam/800/500",
+        img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
         ka: { name: "14. ენგურჰესი", desc: "მსოფლიოს ერთ-ერთი უმაღლესი თაღოვანი კაშხალი და გადასახედი პლატფორმები." },
         en: { name: "14. Enguri Dam", desc: "One of the world's tallest arch dams with impressive mountain viewpoints." },
         ru: { name: "14. Ингурская ГЭС", desc: "Одна из самых высоких арочных плотин в мире и смотровые площадки." }
       },
       {
         id: "t15", type: "tour", price: "",
-        img: "https://picsum.photos/seed/gomismta-clouds/800/500",
+        img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
         ka: { name: "15. გომის მთა", desc: "ღრუბლების ზღვა, ალპური მწვერვალები და დაუვიწყარი მზის ჩასვლა." },
         en: { name: "15. Gomis Mta", desc: "Famous sea of clouds above the alpine peaks and unforgettable sunsets." },
         ru: { name: "15. Гомис Мта", desc: "Знаменитое море облаков над горами и незабываемые закаты." }
       },
       {
         id: "t16", type: "tour", price: "",
-        img: "https://picsum.photos/seed/bakhmaro-mountains/800/500",
+        img: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80",
         ka: { name: "16. ბახმარო", desc: "ზღვისა და მთის ჰაერის შერწყმა, წიწვოვანი ტყეები და მაღალმთიანი ხედები." },
         en: { name: "16. Bakhmaro", desc: "High-altitude resort where sea breeze meets mountain air and pine forests." },
         ru: { name: "16. Бахмаро", desc: "Высокогорный курорт, где морской бриз встречается с горным воздухом и соснами." }
       },
       {
         id: "tr1", type: "transfer", price: "",
-        img: "https://picsum.photos/seed/batumi-airport-transfer/800/500",
+        img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80",
         ka: { name: "1. ბათუმის აეროპორტი — ტრანსფერი", desc: "დახვედრა და გაცილება ბათუმის საერთაშორისო აეროპორტში კომფორტული ავტომობილით." },
         en: { name: "1. Batumi Airport Transfer", desc: "Comfortable pickup and drop-off at Batumi International Airport." },
         ru: { name: "1. Трансфер аэропорт Батуми", desc: "Комфортная встреча и проводы в международном аэропорту Батуми." }
       },
       {
         id: "tr2", type: "transfer", price: "",
-        img: "https://picsum.photos/seed/kutaisi-airport-transfer/800/500",
+        img: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80",
         ka: { name: "2. ქუთაისის აეროპორტი — ტრანსფერი", desc: "პირდაპირი ტრანსფერი ბათუმი–ქუთაისის აეროპორტის მიმართულებით და უკან." },
         en: { name: "2. Kutaisi Airport Transfer", desc: "Direct transfer between Batumi and Kutaisi International Airport." },
         ru: { name: "2. Трансфер аэропорт Кутаиси", desc: "Прямой трансфер между Батуми и международным аэропортом Кутаиси." }
       },
       {
         id: "tr3", type: "transfer", price: "",
-        img: "https://picsum.photos/seed/tbilisi-airport-transfer/800/500",
+        img: "https://images.unsplash.com/photo-1517479149777-5f3b1511d5ad?auto=format&fit=crop&w=800&q=80",
         ka: { name: "3. თბილისის აეროპორტი — ტრანსფერი", desc: "კომფორტული ინდივიდუალური ტრანსფერი ბათუმი–თბილისის აეროპორტის მიმართულებით." },
         en: { name: "3. Tbilisi Airport Transfer", desc: "Private comfortable transfer between Batumi and Tbilisi International Airport." },
         ru: { name: "3. Трансфер аэропорт Тбилиси", desc: "Индивидуальный комфортный трансфер между Батуми и аэропортом Тбилиси." }
