@@ -184,7 +184,7 @@
     const SITE_URL = "https://mamukairemadze5-alt.github.io/batumi---tours/";
     const WHATSAPP_PHONE = "995500056514";
     const ADMIN_PIN = "2026";
-    const STORAGE_KEY = "batumi_tours_data_v1";
+    const STORAGE_KEY = "batumi_tours_data_v2";
 
     const DEFAULT_DATA = {
       tours: [
@@ -198,7 +198,7 @@
         { id: "anaklia", title: "ანაკლია", sedan: 350, minivan: 450, sprinter: 600, img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=70" },
         { id: "gomismta", title: "გომის მთა", sedan: 400, minivan: 500, sprinter: 600, img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=70" },
         { id: "bakhmaro", title: "ბახმარო", sedan: 500, minivan: 540, sprinter: 600, img: "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=70" },
-        { id: "green-cape", title: "მწვანე კონცხი", sedan: 400, minivan: 500, sprinter: 600, img: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=70" },
+        { id: "green-lake", title: "მწვანე ტბა", sedan: 400, minivan: 500, sprinter: 600, img: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=70" },
         { id: "goderdzi", title: "გოდერძი", sedan: 400, minivan: 500, sprinter: 600, img: "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=900&q=70" },
         { id: "rabati", title: "რაბათის ციხე", sedan: 550, minivan: 750, sprinter: 900, img: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=70" },
         { id: "borjomi-bakuriani", title: "ბორჯომი-ბაკურიანი", sedan: 450, minivan: 550, sprinter: 650, img: "https://images.unsplash.com/photo-1519865885898-a54a6f2c7eea?auto=format&fit=crop&w=900&q=70" },
@@ -207,8 +207,8 @@
       ],
       transfers: [
         { id: "batumi-airport", title: "ბათუმის აეროპორტი ↔ ბათუმი", sedan: 50, minivan: 70, sprinter: 120, img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=70" },
-        { id: "kutaisi-airport", title: "ქუთაისის აეროპორტი ↔ ბათუმი", sedan: 180, minivan: 240, sprinter: 360, img: "https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=900&q=70" },
-        { id: "tbilisi-airport", title: "თბილისის აეროპორტი ↔ ბათუმი", sedan: 450, minivan: 600, sprinter: 850, img: "https://images.unsplash.com/photo-1529074963764-98f45c47344b?auto=format&fit=crop&w=900&q=70" }
+        { id: "kopitnari-airport", title: "კოპიტნარის (ქუთაისის) აეროპორტი ↔ ბათუმი", sedan: 200, minivan: 300, sprinter: 400, img: "https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=900&q=70" },
+        { id: "tbilisi-airport", title: "თბილისის აეროპორტი ↔ ბათუმი", sedan: 550, minivan: 650, sprinter: 900, img: "https://images.unsplash.com/photo-1529074963764-98f45c47344b?auto=format&fit=crop&w=900&q=70" }
       ]
     };
 
@@ -232,7 +232,7 @@
       document.getElementById("sectionNote").textContent =
         tab === "tours"
           ? "16 ტური — ფასები ლარში (GEL): მსუბუქი / მინივენი / სპრინტერი."
-          : "აეროპორტის ტრანსფერები — საწყისი ტარიფები (შეგიძლიათ შეცვალოთ PIN ადმინ-პანელიდან).";
+          : "აეროპორტის ტრანსფერები — ფასები ლარში (GEL): მსუბუქი / მინივენი / სპრინტერი.";
       render();
     }
 
