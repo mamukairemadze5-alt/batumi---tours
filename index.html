@@ -6,136 +6,56 @@
   <title>Batumi Tours & Transfers</title>
   <style>
     :root {
-      --bg: #f3f6f4;
-      --card: #ffffff;
-      --text: #14221b;
-      --muted: #586960;
-      --brand: #169c46;
-      --brand-dark: #0f7634;
-      --accent: #0f4c81;
-      --border: #dde6e0;
-      --danger: #b42318;
+      --bg: #0b1220;
+      --card: #131d33;
+      --card-2: #182540;
+      --text: #f3f6fc;
+      --muted: #9fb0cc;
+      --accent: #22c55e;
+      --accent-2: #38bdf8;
+      --border: rgba(255,255,255,0.12);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
     }
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 16px 14px 48px;
-    }
     header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-    }
-    .top-row {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11,18,32,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
       display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
     }
-    h1 { margin: 0; font-size: 1.4rem; }
-    .sub { margin: 6px 0 0; color: var(--muted); font-size: 0.94rem; }
-    .langs { display: flex; gap: 6px; }
-    .langs button, .tab-btn, .admin-btn {
+    .brand { font-weight: 800; font-size: 1.1rem; }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--card-2);
       color: var(--text);
-      padding: 8px 13px;
+      padding: 9px 14px;
       border-radius: 10px;
-      font-weight: 700;
       cursor: pointer;
-      font-size: 0.92rem;
+      font-weight: 600;
     }
-    .langs button.active {
-      background: var(--brand);
-      color: #fff;
-      border-color: var(--brand);
-    }
-    .nav-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-    .tab-btn {
-      flex: 1 1 180px;
-      padding: 11px 14px;
-    }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .toolbar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      border: none;
-      border-radius: 11px;
-      padding: 11px 15px;
-      font-weight: 700;
-      font-size: 0.93rem;
-      cursor: pointer;
-    }
-    .btn-wa {
-      background: var(--brand);
-      color: #fff;
-      flex: 1 1 160px;
-    }
-    .btn-wa:hover { background: var(--brand-dark); }
-    .btn-call {
-      background: #e9f0ec;
-      color: var(--text);
-    }
-    .btn-danger {
-      background: #fee4e2;
-      color: var(--danger);
-    }
-    .admin-panel {
-      display: none;
-      background: #fff;
-      border: 2px dashed var(--brand);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-    .admin-panel.open { display: block; }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .form-grid input, .form-grid select, .form-grid textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font: inherit;
-    }
+    button.primary { background: var(--accent); color: #052e16; border: none; }
+    button.info { background: var(--accent-2); color: #041e2e; border: none; }
+    button.active { outline: 2px solid var(--accent-2); }
+    main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 60px; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
     }
     .card {
       background: var(--card);
@@ -144,512 +64,260 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
     .card img {
       width: 100%;
       height: 175px;
       object-fit: cover;
-      display: block;
-      background: #dce5df;
+      background: #0f172a;
     }
-    .card-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card h3 { margin: 0; font-size: 1.05rem; }
+    .prices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      font-size: 0.85rem;
     }
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
+    .price-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 6px;
+      text-align: center;
     }
-    .card h2 {
-      margin: 0;
-      font-size: 1.03rem;
-      line-height: 1.3;
-    }
-    .price {
-      font-weight: 800;
-      color: var(--brand-dark);
-      background: #ecf9f0;
-      padding: 3px 8px;
-      border-radius: 8px;
-      white-space: nowrap;
+    .price-box span { display: block; color: var(--muted); font-size: 0.74rem; }
+    .price-box strong { font-size: 0.96rem; }
+    .actions { margin-top: auto; display: flex; gap: 8px; }
+    .actions a, .actions button { flex: 1; text-align: center; text-decoration: none; }
+    .wa-btn {
+      background: #16a34a;
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-weight: 700;
       font-size: 0.9rem;
     }
-    .price[contenteditable="true"] {
-      outline: 2px dashed var(--brand);
-      background: #fff9db;
-      color: #111;
-      cursor: text;
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
     }
-    .desc {
-      margin: 8px 0 12px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      flex: 1;
-    }
-    .actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .qr-box {
-      margin-top: 20px;
+    .modal.open { display: flex; }
+    .modal-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
-      text-align: center;
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow: auto;
+      padding: 18px;
     }
-    .qr-box img {
-      width: 190px;
-      height: 190px;
-      border-radius: 10px;
+    .admin-row {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, 1fr);
+      gap: 8px;
+      align-items: center;
+    }
+    .admin-row input {
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-    }
-    .url-text {
-      margin-top: 8px;
-      font-size: 0.9rem;
+      background: var(--bg);
       color: var(--text);
-      overflow-wrap: anywhere;
-      word-break: break-all;
     }
+    .note { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="top-row">
-        <div>
-          <h1 id="siteTitle">Batumi Tours & Transfers</h1>
-          <p class="sub" id="siteSub">ინდივიდუალური ტურები და აეროპორტის ტრანსფერები ბათუმიდან</p>
-        </div>
-        <div class="langs">
-          <button type="button" data-lang="ka" class="active">KA</button>
-          <button type="button" data-lang="en">EN</button>
-          <button type="button" data-lang="ru">RU</button>
-        </div>
-      </div>
-
-      <div class="nav-row">
-        <button type="button" class="tab-btn active" id="tabTours">ტურები (16)</button>
-        <button type="button" class="tab-btn" id="tabTransfers">აეროპორტის ტრანსფერები (3)</button>
-      </div>
-    </header>
-
-    <div class="toolbar">
-      <a class="btn btn-call" href="tel:+995500056514">📞 +995 500 05 65 14</a>
-      <button type="button" class="admin-btn" id="adminToggleBtn">🔒 ადმინი (PIN)</button>
+  <header>
+    <div class="brand">Batumi Tours & Transfers</div>
+    <div class="nav-actions">
+      <button id="btnTours" class="active" onclick="switchTab('tours')">ტურები (16)</button>
+      <button id="btnTransfers" class="info" onclick="switchTab('transfers')">აეროპორტის ტრანსფერები</button>
+      <button onclick="openQr()">QR კოდი</button>
+      <button onclick="openAdminAuth()">ადმინი (PIN)</button>
     </div>
+  </header>
 
-    <section class="admin-panel" id="adminPanel">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <strong id="adminTitle">ადმინ პანელი — ფასებზე დააჭირეთ შესაცვლელად</strong>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-wa" id="savePricesBtn">შენახვა</button>
-          <button type="button" class="btn btn-danger" id="resetAllBtn">ნაგულისხმევის აღდგენა</button>
-          <button type="button" class="admin-btn" id="logoutAdminBtn">გამოსვლა</button>
-        </div>
+  <main>
+    <p class="note" id="sectionNote">ფასები მითითებულია ლარში (GEL): მსუბუქი / მინივენი / სპრინტერი.</p>
+    <div class="grid" id="cardsGrid"></div>
+  </main>
+
+  <!-- QR Modal -->
+  <div class="modal" id="qrModal" onclick="if(event.target===this)closeModals()">
+    <div class="modal-box" style="text-align:center;">
+      <h3>QR კოდი</h3>
+      <p class="note">https://mamukairemadze5-alt.github.io/batumi---tours/</p>
+      <img id="qrImg" alt="QR Code" style="width:220px;height:220px;border-radius:12px;background:#fff;padding:8px;" />
+      <div style="margin-top:14px;">
+        <button onclick="closeModals()">დახურვა</button>
       </div>
+    </div>
+  </div>
 
-      <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
-      <strong id="addFormTitle">ახალი ტურის / ტრანსფერის დამატება</strong>
-      <div class="form-grid">
-        <select id="newType">
-          <option value="tour">ტური</option>
-          <option value="transfer">აეროპორტის ტრანსფერი</option>
-        </select>
-        <input id="newPrice" type="text" placeholder="ფასი (მაგ. 200 GEL)" />
-        <input id="newImg" type="url" placeholder="ფოტოს ბმული (არასავალდებულო)" />
-        <input id="newTitleKa" type="text" placeholder="სახელი (ქართულად)" />
-        <input id="newDescKa" type="text" placeholder="აღწერა (ქართულად)" />
-        <input id="newTitleEn" type="text" placeholder="Title (EN - optional)" />
-        <input id="newDescEn" type="text" placeholder="Description (EN - optional)" />
-        <input id="newTitleRu" type="text" placeholder="Название (RU - необязательно)" />
-        <input id="newDescRu" type="text" placeholder="Описание (RU - необязательно)" />
+  <!-- Admin Modal -->
+  <div class="modal" id="adminModal" onclick="if(event.target===this)closeModals()">
+    <div class="modal-box">
+      <h3>ფასების რედაქტირება (PIN დაცული)</h3>
+      <p class="note">შეცვლილი ფასები ინახება ამ ბრაუზერში. სვანეთისა და ტრანსფერების ტარიფებიც აქვე შეგიძლიათ შეასწოროთ.</p>
+      <div id="adminList"></div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+        <button class="primary" onclick="saveAdminPrices()">შენახვა</button>
+        <button onclick="resetData()">საწყისზე დაბრუნება</button>
+        <button onclick="closeModals()">დახურვა</button>
       </div>
-      <div style="margin-top:10px;">
-        <button type="button" class="btn btn-wa" id="addItemBtn">+ დამატება</button>
-      </div>
-    </section>
-
-    <main class="grid" id="cardsGrid"></main>
-
-    <section class="qr-box">
-      <img id="qrImg" alt="QR Code" />
-      <div style="font-weight:800; margin-top:10px;" id="qrTitle">QR კოდი</div>
-      <div style="color:var(--muted); font-size:0.92rem;" id="qrDesc">დაასკანერეთ საიტის გასახსნელად.</div>
-      <div class="url-text" id="siteUrlText"></div>
-    </section>
+    </div>
   </div>
 
   <script>
+    const SITE_URL = "https://mamukairemadze5-alt.github.io/batumi---tours/";
     const WHATSAPP_PHONE = "995500056514";
-    const DISPLAY_PHONE = "+995 500 05 65 14";
     const ADMIN_PIN = "2026";
-    const STORAGE_KEY = "batumi_tours_data_v3";
+    const STORAGE_KEY = "batumi_tours_data_v1";
 
-    const UI = {
-      ka: {
-        title: "Batumi Tours & Transfers",
-        sub: "ინდივიდუალური ტურები და აეროპორტის ტრანსფერები ბათუმიდან",
-        toursTab: (n) => `ტურები (${n})`,
-        transfersTab: (n) => `აეროპორტის ტრანსფერები (${n})`,
-        book: "დაჯავშნა WhatsApp-ით",
-        call: "ზარი",
-        pricePlaceholder: "ფასი შეთანხმებით",
-        adminBtn: "🔒 ადმინი (PIN)",
-        adminBtnOpen: "🔓 ადმინი ჩართულია",
-        pinPrompt: "შეიყვანეთ PIN კოდი:",
-        wrongPin: "არასწორი PIN კოდი!",
-        saved: "ფასები შენახულია!",
-        qrTitle: "QR კოდი",
-        qrDesc: "დაასკანერეთ საიტის გასახსნელად.",
-        msg: (name, price) => `გამარჯობა, მაინტერესებს დაჯავშნა: ${name} (${price})`
-      },
-      en: {
-        title: "Batumi Tours & Transfers",
-        sub: "Private tours and airport transfers from Batumi",
-        toursTab: (n) => `Tours (${n})`,
-        transfersTab: (n) => `Airport Transfers (${n})`,
-        book: "Book on WhatsApp",
-        call: "Call",
-        pricePlaceholder: "Price on request",
-        adminBtn: "🔒 Admin (PIN)",
-        adminBtnOpen: "🔓 Admin active",
-        pinPrompt: "Enter PIN code:",
-        wrongPin: "Incorrect PIN code!",
-        saved: "Prices saved!",
-        qrTitle: "QR Code",
-        qrDesc: "Scan to open the site.",
-        msg: (name, price) => `Hello, I would like to book: ${name} (${price})`
-      },
-      ru: {
-        title: "Batumi Tours & Transfers",
-        sub: "Индивидуальные туры и трансферы в аэропорты из Батуми",
-        toursTab: (n) => `Туры (${n})`,
-        transfersTab: (n) => `Трансферы в аэропорт (${n})`,
-        book: "Забронировать в WhatsApp",
-        call: "Позвонить",
-        pricePlaceholder: "Цена по договоренности",
-        adminBtn: "🔒 Админ (PIN)",
-        adminBtnOpen: "🔓 Админ активен",
-        pinPrompt: "Введите PIN-код:",
-        wrongPin: "Неверный PIN-код!",
-        saved: "Цены сохранены!",
-        qrTitle: "QR-код",
-        qrDesc: "Отсканируйте, чтобы открыть сайт.",
-        msg: (name, price) => `Здравствуйте, интересует бронирование: ${name} (${price})`
-      }
+    const DEFAULT_DATA = {
+      tours: [
+        { id: "sarfi-mirveti-makhuntseti", title: "სარფი, მირვეთი და მახუნცეთი", sedan: 200, minivan: 250, sprinter: 350, img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=70" },
+        { id: "botanical-mtirala", title: "ბოტანიკური ბაღი და მტირალა", sedan: 220, minivan: 250, sprinter: 350, img: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=70" },
+        { id: "parks", title: "დენდროლოგიური, მუსიკალური და მინიატურული პარკები", sedan: 200, minivan: 250, sprinter: 350, img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=70" },
+        { id: "martvili", title: "მარტვილის კანიონი", sedan: 400, minivan: 450, sprinter: 600, img: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=70" },
+        { id: "vani", title: "ვანის ცხელი წყლები", sedan: 350, minivan: 450, sprinter: 550, img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=70" },
+        { id: "kutaisi", title: "ქუთაისის ტური", sedan: 400, minivan: 480, sprinter: 600, img: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=70" },
+        { id: "sairme", title: "საირმე", sedan: 500, minivan: 550, sprinter: 650, img: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=70" },
+        { id: "anaklia", title: "ანაკლია", sedan: 350, minivan: 450, sprinter: 600, img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=70" },
+        { id: "gomismta", title: "გომის მთა", sedan: 400, minivan: 500, sprinter: 600, img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=70" },
+        { id: "bakhmaro", title: "ბახმარო", sedan: 500, minivan: 540, sprinter: 600, img: "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=70" },
+        { id: "green-cape", title: "მწვანე კონცხი", sedan: 400, minivan: 500, sprinter: 600, img: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=70" },
+        { id: "goderdzi", title: "გოდერძი", sedan: 400, minivan: 500, sprinter: 600, img: "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=900&q=70" },
+        { id: "rabati", title: "რაბათის ციხე", sedan: 550, minivan: 750, sprinter: 900, img: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=70" },
+        { id: "borjomi-bakuriani", title: "ბორჯომი-ბაკურიანი", sedan: 450, minivan: 550, sprinter: 650, img: "https://images.unsplash.com/photo-1519865885898-a54a6f2c7eea?auto=format&fit=crop&w=900&q=70" },
+        { id: "enguri", title: "ენგურჰესი", sedan: 400, minivan: 500, sprinter: 600, img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=900&q=70" },
+        { id: "svaneti", title: "სვანეთი", sedan: 700, minivan: 900, sprinter: 1200, img: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=70" }
+      ],
+      transfers: [
+        { id: "batumi-airport", title: "ბათუმის აეროპორტი ↔ ბათუმი", sedan: 50, minivan: 70, sprinter: 120, img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=70" },
+        { id: "kutaisi-airport", title: "ქუთაისის აეროპორტი ↔ ბათუმი", sedan: 180, minivan: 240, sprinter: 360, img: "https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=900&q=70" },
+        { id: "tbilisi-airport", title: "თბილისის აეროპორტი ↔ ბათუმი", sedan: 450, minivan: 600, sprinter: 850, img: "https://images.unsplash.com/photo-1529074963764-98f45c47344b?auto=format&fit=crop&w=900&q=70" }
+      ]
     };
 
-    const DEFAULT_ITEMS = [
-      {
-        id: "t1", type: "tour", price: "",
-        img: "https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=800&q=80",
-        ka: { name: "1. სარფი, გონიო, მირვეთი, მახუნცეთი", desc: "სარფის სანაპირო და ჩანჩქერი, გონიოს რომაული ციხე, მირვეთის ხიდი და მახუნცეთის ჩანჩქერი." },
-        en: { name: "1. Sarpi, Gonio, Mirveti, Makhuntseti", desc: "Sarpi beach and waterfall, Gonio Roman fortress, Mirveti stone bridge, and Makhuntseti waterfall." },
-        ru: { name: "1. Сарпи, Гонио, Мирвети, Махунцети", desc: "Пляж и водопад Сарпи, римская крепость Гонио, мост Мирвети и водопад Махунцети." }
-      },
-      {
-        id: "t2", type: "tour", price: "",
-        img: "https://images.unsplash.com/photo-1590674899484-bc56485556a5?auto=format&fit=crop&w=800&q=80",
-        ka: { name: "2. ბოტანიკური ბაღი, მტირალას პარკი", desc: "ბათუმის ბოტანიკური ბაღის ზღვისპირა ბილიკები და მტირალას ეროვნული პარკის ტყე და ჩანჩქერი." },
-        en: { name: "2. Botanical Garden & Mtirala Park", desc: "Seaside paths of Batumi Botanical Garden and the lush forest and waterfall of Mtirala National Park." },
-        ru: { name: "2. Ботанический сад и парк Мтирала", desc: "Приморские тропы Батумского ботанического сада и водопад с лесом национального парка Мтирала." }
-      },
-      {
-        id: "t3", type: "tour", price: "",
-        img: "https://images.unsplash.com/photo-1517411032315-54ef2cb783bb?auto=format&fit=crop&w=800&q=80",
-        ka: { name: "3. დენდროლოგიური, მუსიკალური და მინიატურული პარკი", desc: "შეკვეთილის დენდროლოგიური პარკი, მუსიკოსების პარკი და საქართველოს მინიატურების პარკი." },
-        en: { name: "3. Dendrological, Music & Miniature Parks", desc: "Shekvetili Dendrological Park, Musicians Park, and Georgia in Miniatures Park." },
-        ru: { name: "3. Дендрологический, музыкальный и парк миниатюр", desc: "Дендрологический парк в Шекветили, парк музыкантов и парк миниатюр Грузии." }
-      },
-      {
-        id: "t4", type: "tour", price: "",
-        img: "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=800&q=80",
-        ka: { name: "4. მარტვილის კანიონი", desc: "ფირუზისფერი კანიონი, ჩანჩქერები და სურვილისამებრ ნავით გასეირნება." },
-        en: { name: "4. Martvili Canyon", desc: "Turquoise canyon views, waterfalls, and an optional boat ride along the gorge." },
-        ru: { name: "4. Каньон Мартвили", desc: "Бирюзовый каньон, водопады и прогулка на лодке по желанию." }
-      },
-      {
-        id: "t5", type: "tour", price: "",
-        img: "https://images.unsplash.com/photo-1589578228447-e124e48aa6c8?auto=format&fit=crop&w=800&q=80",
-        ka: { name: "5. ბორჯომი და ბაკურიანი", desc: "ბორჯომის ცენტრალური პარკი, მინერალური წყლები და ბაკურიანის მთის კურორტი." },
-        en: { name: "5. Borjomi & Bakuriani", desc: "Borjomi Central Park, natural mineral springs, and the mountain resort of Bakuriani." },
-        ru: { name: "5. Боржоми и Бакуриани", desc: "Центральный парк Боржоми, минеральные источники и горный курорт Бакуриани." }
-      },
-      {
-        id: "t6", type: "tour", price: "",
-        img: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80",
-        ka: { name: "6. რაბათის ციხე", desc: "ახალციხის განახლებული ისტორიული ციხესიმაგრე, კოშკები, მუზეუმი და პანორამული ხედები." },
-        en: { name: "6. Rabati Castle", desc: "Historic fortress complex in Akhaltsikhe with towers, courtyards, and panoramic views." },
-        ru: { name: "6. Крепость Рабат", desc: "Исторический комплекс в Ахалцихе с башнями, дворами и панорамными видами." }
-      },
-      {
-        id: "t7", type: "tour", price: "",
-        img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
-        ka: { name: "7. მწვანე ტბა", desc: "მაღალმთიანი აჭარის გამჭვირვალე მთის ტბა, ალპური ბუნება და პანორამები." },
-        en: { name: "7. Green Lake", desc: "Crystal-clear alpine lake in highland Adjara surrounded by mountain scenery." },
-        ru: { name: "7. Зеленое озеро", desc: "Прозрачное высокогорное озеро в Аджарии среди альпийских пейзажей." }
-      },
-      {
-        id: "t8", type: "tour", price: "",
-        img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80",
-        ka: { name: "8. გოდერძი", desc: "გოდერძის უღელტეხილი, საბაგირო და სამთო-სათხილამურო/ალპური კურორტის ხედები." },
-        en: { name: "8. Goderdzi", desc: "Goderdzi Pass, cable car viewpoints, and alpine resort landscapes year-round." },
-        ru: { name: "8. Годердзи", desc: "Перевал Годердзи, канатная дорога и панорамы горного курорта." }
-      },
-      {
-        id: "t9", type: "tour", price: "",
-        img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80",
-        ka: { name: "9. საირმე", desc: "სამკურნალო მინერალური წყლები, მთის ჰაერი და წიწვოვანი ტყით გარშემორტყმული კურორტი." },
-        en: { name: "9. Sairme", desc: "Thermal and mineral springs resort nestled in lush forested mountains." },
-        ru: { name: "9. Саирме", desc: "Курорт с минеральными и термальными источниками в окружении горных лесов." }
-      },
-      {
-        id: "t10", type: "tour", price: "",
-        img: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80",
-        ka: { name: "10. ქუთაისი", desc: "ბაგრატის ტაძარი, ქალაქის ისტორიული ცენტრი, თეთრი ხიდი და გელათი/მოწამეთა." },
-        en: { name: "10. Kutaisi", desc: "Bagrati Cathedral, historic center, White Bridge, and nearby monasteries." },
-        ru: { name: "10. Кутаиси", desc: "Храм Баграти, исторический центр, Белый мост и монастыри неподалеку." }
-      },
-      {
-        id: "t11", type: "tour", price: "",
-        img: "https://images.unsplash.com/photo-1576063060501-0266fb8b63f5?auto=format&fit=crop&w=800&q=80",
-        ka: { name: "11. ვანის ცხელი წყლები", desc: "ბუნებრივი თერმული გოგირდოვანი წყლები და დასვენება სუფთა ჰაერზე." },
-        en: { name: "11. Vani Hot Springs", desc: "Natural thermal sulfur hot springs for a relaxing wellness getaway." },
-        ru: { name: "11. Горячие источники Вани", desc: "Природные термальные серные источники и спокойный отдых на природе." }
-      },
-      {
-        id: "t12", type: "tour", price: "",
-        img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
-        ka: { name: "12. ანაკლია", desc: "ანაკლიის ზღვისპირა ბულვარი, ცნობილი საფეხმავლო ხიდი და შავი ზღვის სანაპირო." },
-        en: { name: "12. Anaklia", desc: "Black Sea boulevard, the iconic wooden pedestrian bridge, and wide coastal views." },
-        ru: { name: "12. Анаклия", desc: "Приморский бульвар, знаменитый пешеходный мост и побережье Черного моря." }
-      },
-      {
-        id: "t13", type: "tour", price: "",
-        img: "https://images.unsplash.com/photo-1527838832700-5059252407fa?auto=format&fit=crop&w=800&q=80",
-        ka: { name: "13. სვანეთი", desc: "მესტია, სვანური კოშკები, კავკასიონის მყინვარები და უშგულის პანორამული გზა." },
-        en: { name: "13. Svaneti", desc: "Mestia, medieval Svan towers, Caucasus peaks, and dramatic mountain routes." },
-        ru: { name: "13. Сванетия", desc: "Местиа, средневековые сванские башни, вершины Кавказа и горные пейзажи." }
-      },
-      {
-        id: "t14", type: "tour", price: "",
-        img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
-        ka: { name: "14. ენგურჰესი", desc: "მსოფლიოს ერთ-ერთი უმაღლესი თაღოვანი კაშხალი და გადასახედი პლატფორმები." },
-        en: { name: "14. Enguri Dam", desc: "One of the world's tallest arch dams with impressive mountain viewpoints." },
-        ru: { name: "14. Ингурская ГЭС", desc: "Одна из самых высоких арочных плотин в мире и смотровые площадки." }
-      },
-      {
-        id: "t15", type: "tour", price: "",
-        img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
-        ka: { name: "15. გომის მთა", desc: "ღრუბლების ზღვა, ალპური მწვერვალები და დაუვიწყარი მზის ჩასვლა." },
-        en: { name: "15. Gomis Mta", desc: "Famous sea of clouds above the alpine peaks and unforgettable sunsets." },
-        ru: { name: "15. Гомис Мта", desc: "Знаменитое море облаков над горами и незабываемые закаты." }
-      },
-      {
-        id: "t16", type: "tour", price: "",
-        img: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80",
-        ka: { name: "16. ბახმარო", desc: "ზღვისა და მთის ჰაერის შერწყმა, წიწვოვანი ტყეები და მაღალმთიანი ხედები." },
-        en: { name: "16. Bakhmaro", desc: "High-altitude resort where sea breeze meets mountain air and pine forests." },
-        ru: { name: "16. Бахмаро", desc: "Высокогорный курорт, где морской бриз встречается с горным воздухом и соснами." }
-      },
-      {
-        id: "tr1", type: "transfer", price: "",
-        img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80",
-        ka: { name: "1. ბათუმის აეროპორტი — ტრანსფერი", desc: "დახვედრა და გაცილება ბათუმის საერთაშორისო აეროპორტში კომფორტული ავტომობილით." },
-        en: { name: "1. Batumi Airport Transfer", desc: "Comfortable pickup and drop-off at Batumi International Airport." },
-        ru: { name: "1. Трансфер аэропорт Батуми", desc: "Комфортная встреча и проводы в международном аэропорту Батуми." }
-      },
-      {
-        id: "tr2", type: "transfer", price: "",
-        img: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80",
-        ka: { name: "2. ქუთაისის აეროპორტი — ტრანსფერი", desc: "პირდაპირი ტრანსფერი ბათუმი–ქუთაისის აეროპორტის მიმართულებით და უკან." },
-        en: { name: "2. Kutaisi Airport Transfer", desc: "Direct transfer between Batumi and Kutaisi International Airport." },
-        ru: { name: "2. Трансфер аэропорт Кутаиси", desc: "Прямой трансфер между Батуми и международным аэропортом Кутаиси." }
-      },
-      {
-        id: "tr3", type: "transfer", price: "",
-        img: "https://images.unsplash.com/photo-1517479149777-5f3b1511d5ad?auto=format&fit=crop&w=800&q=80",
-        ka: { name: "3. თბილისის აეროპორტი — ტრანსფერი", desc: "კომფორტული ინდივიდუალური ტრანსფერი ბათუმი–თბილისის აეროპორტის მიმართულებით." },
-        en: { name: "3. Tbilisi Airport Transfer", desc: "Private comfortable transfer between Batumi and Tbilisi International Airport." },
-        ru: { name: "3. Трансфер аэропорт Тбилиси", desc: "Индивидуальный комфортный трансфер между Батуми и аэропортом Тбилиси." }
-      }
-    ];
+    let state = loadState();
+    let currentTab = "tours";
 
-    let lang = "ka";
-    let activeTab = "tour";
-    let isAdmin = false;
-    let items = loadItems();
-
-    function loadItems() {
+    function loadState() {
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (Array.isArray(saved) && saved.length) return saved;
-      } catch {}
-      return JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        return JSON.parse(raw);
+      } catch {
+        return structuredClone(DEFAULT_DATA);
+      }
     }
 
-    function saveItems() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById("btnTours").classList.toggle("active", tab === "tours");
+      document.getElementById("btnTransfers").classList.toggle("active", tab === "transfers");
+      document.getElementById("sectionNote").textContent =
+        tab === "tours"
+          ? "16 ტური — ფასები ლარში (GEL): მსუბუქი / მინივენი / სპრინტერი."
+          : "აეროპორტის ტრანსფერები — საწყისი ტარიფები (შეგიძლიათ შეცვალოთ PIN ადმინ-პანელიდან).";
+      render();
     }
 
-    function getWaUrl(item) {
-      const priceText = item.price && item.price.trim() ? item.price.trim() : UI[lang].pricePlaceholder;
-      const text = encodeURIComponent(UI[lang].msg(item[lang].name, priceText));
-      return `https://wa.me/${WHATSAPP_PHONE}?text=${text}`;
+    function fmtPrice(v) {
+      return v && Number(v) > 0 ? `${v} ₾` : "შეთანხმებით";
     }
 
     function render() {
-      const t = UI[lang];
-      document.documentElement.lang = lang;
-      document.getElementById("siteTitle").textContent = t.title;
-      document.getElementById("siteSub").textContent = t.sub;
-
-      const toursCount = items.filter(x => x.type === "tour").length;
-      const transfersCount = items.filter(x => x.type === "transfer").length;
-      document.getElementById("tabTours").textContent = t.toursTab(toursCount);
-      document.getElementById("tabTransfers").textContent = t.transfersTab(transfersCount);
-      document.getElementById("tabTours").classList.toggle("active", activeTab === "tour");
-      document.getElementById("tabTransfers").classList.toggle("active", activeTab === "transfer");
-
-      document.getElementById("adminToggleBtn").textContent = isAdmin ? t.adminBtnOpen : t.adminBtn;
-      document.getElementById("adminPanel").classList.toggle("open", isAdmin);
-
-      document.querySelectorAll(".langs button").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
-      });
-
       const grid = document.getElementById("cardsGrid");
-      grid.innerHTML = "";
-
-      items.filter(x => x.type === activeTab).forEach(item => {
-        const priceDisplay = item.price && item.price.trim() ? item.price : t.pricePlaceholder;
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <img src="${item.img}" alt="${item[lang].name}" loading="lazy" />
-          <div class="card-body">
-            <div class="card-head">
-              <h2>${item[lang].name}</h2>
-              <span class="price" data-id="${item.id}" ${isAdmin ? 'contenteditable="true"' : ""}>${priceDisplay}</span>
+      const list = currentTab === "tours" ? state.tours : state.transfers;
+      grid.innerHTML = list.map(item => {
+        const msg = encodeURIComponent(
+          `გამარჯობა, მაინტერესებს: ${item.title} (მსუბუქი: ${fmtPrice(item.sedan)}, მინივენი: ${fmtPrice(item.minivan)}, სპრინტერი: ${fmtPrice(item.sprinter)})`
+        );
+        return `
+          <article class="card">
+            <img src="${item.img}" alt="${item.title}" loading="lazy" />
+            <div class="card-body">
+              <h3>${item.title}</h3>
+              <div class="prices">
+                <div class="price-box"><span>მსუბუქი</span><strong>${fmtPrice(item.sedan)}</strong></div>
+                <div class="price-box"><span>მინივენი</span><strong>${fmtPrice(item.minivan)}</strong></div>
+                <div class="price-box"><span>სპრინტერი</span><strong>${fmtPrice(item.sprinter)}</strong></div>
+              </div>
+              <div class="actions">
+                <a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_PHONE}?text=${msg}">WhatsApp</a>
+              </div>
             </div>
-            <p class="desc">${item[lang].desc}</p>
-            <div class="actions">
-              <a class="btn btn-wa" href="${getWaUrl(item)}" target="_blank" rel="noopener noreferrer">${t.book}</a>
-              <a class="btn btn-call" href="tel:+${WHATSAPP_PHONE}">${t.call}</a>
-            </div>
-          </div>
+          </article>
         `;
-        grid.appendChild(card);
-      });
+      }).join("");
+    }
 
-      document.getElementById("qrTitle").textContent = t.qrTitle;
-      document.getElementById("qrDesc").textContent = t.qrDesc;
-      const pageUrl = window.location.href;
-      document.getElementById("siteUrlText").textContent = pageUrl;
+    function openQr() {
       document.getElementById("qrImg").src =
-        `https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encodeURIComponent(pageUrl)}`;
+        `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(SITE_URL)}`;
+      document.getElementById("qrModal").classList.add("open");
     }
 
-    function collectPrices() {
-      document.querySelectorAll(".price[data-id]").forEach(el => {
-        const found = items.find(i => i.id === el.dataset.id);
-        if (found) found.price = el.textContent.trim();
-      });
-      saveItems();
-    }
-
-    document.querySelectorAll(".langs button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        if (isAdmin) collectPrices();
-        lang = btn.dataset.lang;
-        render();
-      });
-    });
-
-    document.getElementById("tabTours").addEventListener("click", () => {
-      if (isAdmin) collectPrices();
-      activeTab = "tour";
-      render();
-    });
-
-    document.getElementById("tabTransfers").addEventListener("click", () => {
-      if (isAdmin) collectPrices();
-      activeTab = "transfer";
-      render();
-    });
-
-    document.getElementById("adminToggleBtn").addEventListener("click", () => {
-      if (isAdmin) return;
-      const pin = prompt(UI[lang].pinPrompt);
-      if (pin === ADMIN_PIN) {
-        isAdmin = true;
-        render();
-      } else if (pin !== null) {
-        alert(UI[lang].wrongPin);
+    function openAdminAuth() {
+      const entered = prompt("შეიყვანეთ ადმინის PIN კოდი:");
+      if (entered !== ADMIN_PIN) {
+        alert("არასწორი PIN კოდი.");
+        return;
       }
-    });
+      const combined = [
+        ...state.tours.map((t, i) => ({ group: "tours", index: i, ...t })),
+        ...state.transfers.map((t, i) => ({ group: "transfers", index: i, ...t }))
+      ];
+      document.getElementById("adminList").innerHTML = combined.map(row => `
+        <div class="admin-row" data-group="${row.group}" data-index="${row.index}">
+          <strong>${row.title}</strong>
+          <input type="number" class="p-sedan" value="${row.sedan}" placeholder="მსუბუქი" />
+          <input type="number" class="p-minivan" value="${row.minivan}" placeholder="მინივენი" />
+          <input type="number" class="p-sprinter" value="${row.sprinter}" placeholder="სპრინტერი" />
+        </div>
+      `).join("");
+      document.getElementById("adminModal").classList.add("open");
+    }
 
-    document.getElementById("logoutAdminBtn").addEventListener("click", () => {
-      collectPrices();
-      isAdmin = false;
-      render();
-    });
-
-    document.getElementById("savePricesBtn").addEventListener("click", () => {
-      collectPrices();
-      alert(UI[lang].saved);
-      render();
-    });
-
-    document.getElementById("resetAllBtn").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      items = loadItems();
-      render();
-    });
-
-    document.getElementById("addItemBtn").addEventListener("click", () => {
-      const type = document.getElementById("newType").value;
-      const price = document.getElementById("newPrice").value.trim();
-      const titleKa = document.getElementById("newTitleKa").value.trim();
-      const descKa = document.getElementById("newDescKa").value.trim();
-      if (!titleKa) return alert("შეიყვანეთ სახელი ქართულად");
-
-      const titleEn = document.getElementById("newTitleEn").value.trim() || titleKa;
-      const descEn = document.getElementById("newDescEn").value.trim() || descKa;
-      const titleRu = document.getElementById("newTitleRu").value.trim() || titleKa;
-      const descRu = document.getElementById("newDescRu").value.trim() || descKa;
-      const img = document.getElementById("newImg").value.trim() ||
-        `https://picsum.photos/seed/batumi-${Date.now()}/800/500`;
-
-      items.push({
-        id: "custom-" + Date.now(),
-        type,
-        price,
-        img,
-        ka: { name: titleKa, desc: descKa },
-        en: { name: titleEn, desc: descEn },
-        ru: { name: titleRu, desc: descRu }
+    function saveAdminPrices() {
+      document.querySelectorAll("#adminList .admin-row").forEach(el => {
+        const group = el.dataset.group;
+        const idx = Number(el.dataset.index);
+        state[group][idx].sedan = Number(el.querySelector(".p-sedan").value) || 0;
+        state[group][idx].minivan = Number(el.querySelector(".p-minivan").value) || 0;
+        state[group][idx].sprinter = Number(el.querySelector(".p-sprinter").value) || 0;
       });
-
-      saveItems();
-      activeTab = type;
-      document.getElementById("newTitleKa").value = "";
-      document.getElementById("newDescKa").value = "";
-      document.getElementById("newTitleEn").value = "";
-      document.getElementById("newDescEn").value = "";
-      document.getElementById("newTitleRu").value = "";
-      document.getElementById("newDescRu").value = "";
-      document.getElementById("newPrice").value = "";
-      document.getElementById("newImg").value = "";
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       render();
-    });
+      closeModals();
+      alert("ფასები შენახულია.");
+    }
+
+    function resetData() {
+      if (!confirm("დავაბრუნოთ საწყისი ფასები?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(DEFAULT_DATA);
+      render();
+      closeModals();
+    }
+
+    function closeModals() {
+      document.querySelectorAll(".modal").forEach(m => m.classList.remove("open"));
+    }
 
     render();
   </script>
